@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recipe-service-deployment
+  labels:
+    app: recipe-service
+spec:
+  replicas: 1                
+  selector:
+    matchLabels:
+      app: recipe-service       
+  template:
+    metadata:
+      labels:
+        app: recipe-service     
+    spec:
+      containers:
+      - name: recipe-service 
+        image: my-recipe-service:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8002
